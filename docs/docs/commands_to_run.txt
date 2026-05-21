@@ -1,0 +1,119 @@
+To update everything for your exact project workspace directory at `/Users/ronaksingh/Documents/New_Banking_Project`, follow this step-by-step terminal execution guide.
+
+This ensures that your working directory is correctly aligned, your Python scripts can access your `.pkl` model files, and both Postman and your Streamlit webpage run correctly.
+
+---
+
+### Step 1: Navigating and Verifying Files in Your Terminal
+
+Whenever you run commands to boot your server or webpage, your terminal must be pinned directly inside your specific folder.
+
+1. **Open your terminal window** (or launch a new tab).
+2. **Execute the navigate command** using your precise path:
+```bash
+cd /Users/ronaksingh/Documents/New_Banking_Project
+
+```
+
+
+3. **Run a list check** to verify your scripts (`main.py`, `app.py`) and your exported model binaries are present in this folder:
+* On Mac/Linux, type: `ls`
+* On Windows, type: `dir`
+
+
+4. **Confirm you see these essential deployment assets** sitting in that folder list:
+* `main.py` (Your FastAPI code)
+* `app.py` (Your Streamlit frontend)
+* `engagement_model.pkl`, `engagement_scaler.pkl`, `engagement_feature_columns.pkl`
+* `product_recommendation_model.pkl`, `proba_scaler.pkl`, `proba_feature_columns.pkl`, `id_to_product_mapping.pkl`
+
+
+
+---
+
+### Step 2: Running the FastAPI Backend Engine (For Postman Testing)
+
+With your terminal pointing to `/Users/ronaksingh/Documents/New_Banking_Project`, start your API application server layer:
+
+1. **Run the Uvicorn command**:
+```bash
+uvicorn main:app --reload
+
+```
+
+
+2. **Watch the console outputs carefully.** Because your terminal path matches the folder where your models are saved, the script will now load them with zero path mismatches. You should see a successful launch message:
+```text
+INFO:     Started server process [XXXX]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+
+```
+
+
+
+#### 🧪 Testing this Path Configuration in Postman:
+
+Keep that terminal open and active. Open Postman and submit an index test tracking your live endpoint:
+
+* **Request Type:** Set to **`POST`**
+* **Target Address URL:** `http://127.0.0.1:8000/recommend`
+* **Body Format Configuration:** Under the URL entry space, select **Body** $\rightarrow$ choose **raw** $\rightarrow$ switch the text descriptor drop-down over to **JSON**.
+* **Send JSON Payload:** Paste your structured parameters:
+
+```json
+{
+  "age": 35,
+  "gender": "Male",
+  "city": "Pune",
+  "occupation": "Salaried",
+  "annual_income": 1200000,
+  "account_type": "Savings",
+  "credit_score": 720,
+  "tenure_months": 36,
+  "transaction_amount": 15000.0,
+  "transaction_type": "UPI",
+  "merchant_category": "Shopping",
+  "avg_balance": 250000.0,
+  "app_login_count": 45,
+  "complaints_count": 0,
+  "support_calls": 2
+}
+
+```
+
+Hit **Send**. Your FastAPI app will respond with a successful `200 OK` code along with the corresponding predictions.
+
+---
+
+### Step 3: Running Your Streamlit Web Portal Interface
+
+To serve your frontend dashboard tool, **leave your FastAPI server terminal running in the background** and open a separate window or terminal tab.
+
+1. **Open a second terminal window/tab**.
+2. **Navigate to your new workspace path**:
+```bash
+cd /Users/ronaksingh/Documents/New_Banking_Project
+
+```
+
+
+3. **Execute the web application command**:
+```bash
+streamlit run app.py
+
+```
+
+
+4. **Interact with the platform:** Streamlit will automatically pop open a clean canvas display in your native system browser at `http://localhost:8501`.
+
+When you use the frontend sliders and click **"Generate Optimization Recommendation Profile"**, the browser hits your live FastAPI service running on port `8000`, evaluates the demographics against your model binaries, and updates the display bars.
+
+---
+
+### 💡 Interview Tip on "Path Configuration & Project Hygiene"
+
+If an interviewer asks how you managed your workspace setup during deployment, you can present it like this:
+
+> *"To ensure seamless deployment paths, I standardized my directory at `/Users/ronaksingh/Documents/New_Banking_Project`. I structured my environment so that my serialized pipeline components (including encoders, standard scalers, and XGBoost models) are managed alongside my core application logic files (`main.py` and `app.py`). Running isolated web threads via Uvicorn on Port 8000 handles decoupled business inference calls, while Streamlit on Port 8501 operates purely as a clean UI presentation layer."*

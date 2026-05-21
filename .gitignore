@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+venv/
+env/
+.env
+.DS_Store
+.vscode/
+.ipynb_checkpoints/
+*.log
+models/
+*.pt
+*.bin
+dist/
+build/

@@ -1,14 +1,31 @@
+# Python cache
 __pycache__/
 *.pyc
+
+# Virtual environments
 venv/
 env/
+
+# Environment variables
 .env
+
+# macOS
 .DS_Store
+
+# VS Code
 .vscode/
+
+# Jupyter notebooks
 .ipynb_checkpoints/
+
+# Logs
 *.log
+
+# ML model artifacts
 models/
 *.pt
 *.bin
+
+# Build folders
 dist/
 build/

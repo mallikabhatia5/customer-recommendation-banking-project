@@ -48,23 +48,42 @@ To verify that your machine learning models are working dynamically (and haven't
 
 ```json
 {
-  "age": 42,
+  "age": 47,
   "gender": "Female",
-  "city": "Mumbai",
+  "city": "Delhi",
   "occupation": "Business",
-  "annual_income": 4500000,
+  "annual_income": 9200000,
   "account_type": "Current",
-  "credit_score": 810,
-  "tenure_months": 72,
-  "transaction_amount": 120000.0,
+  "credit_score": 825,
+  "tenure_months": 120,
+  "transaction_amount": 480000.0,
+  "transaction_type": "Card",
+  "merchant_category": "Luxury",
+  "avg_balance": 7200000.0,
+  "app_login_count": 165,
+  "complaints_count": 0,
+  "support_calls": 0
+}
+```
+```json
+
+{
+  "age": 40,
+  "gender": "Male",
+  "city": "Hyderabad",
+  "occupation": "Business",
+  "annual_income": 12000000,
+  "account_type": "Current",
+  "credit_score": 900,
+  "tenure_months": 180,
+  "transaction_amount": 950000.0,
   "transaction_type": "Card",
   "merchant_category": "Travel",
-  "avg_balance": 1500000.0,
-  "app_login_count": 80,
+  "avg_balance": 15000000.0,
+  "app_login_count": 300,
   "complaints_count": 0,
-  "support_calls": 1
+  "support_calls": 0
 }
-
 ```
 
 #### Scenario B: The At-Risk / Low-Engagement Customer (Churmer Persona)
